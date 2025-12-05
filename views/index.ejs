@@ -8,11 +8,11 @@
   <ul class="posts">
     <% posts.forEach(function(post){ %>
       <li>
-        <h3><%- post.title %></h3>
+        <h3><%= post.title %></h3>
         <p>by <%= post.username %> on <%= post.created_at %></p>
         <div class="content">
-          <!-- INSECURE: unescaped content (stored XSS ready) -->
-          <%- post.content %>
+          <!-- Escaped content to prevent stored XSS -->
+          <p><%= post.content %></p>
         </div>
         <% if (currentUser && currentUser.id === post.user_id) { %>
           <p><a href="/post/<%= post.id %>/edit">Edit</a></p>

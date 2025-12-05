@@ -1,0 +1,12 @@
+[2025-12-05T20:05:38.605Z] Server started on port 3000
+[2025-12-05T20:07:16.421Z] New user registered: testyyy
+[2025-12-05T20:08:26.108Z] New user registered: test123
+[2025-12-05T20:08:32.149Z] Successful login for test123
+[2025-12-05T20:08:56.038Z] Unauthorized admin access attempt by test123
+[2025-12-05T20:09:04.102Z] User logged out: test123
+[2025-12-05T20:09:10.992Z] Successful login for admin
+[2025-12-05T20:09:43.532Z] User logged out: admin
+[2025-12-05T20:09:53.789Z] Successful login for test123
+[2025-12-05T20:10:09.703Z] User test123 created post id 1
+[2025-12-05T20:11:11.454Z] User logged out: test123
+[2025-12-05T20:11:28.434Z] Failed login (bad password) for admin

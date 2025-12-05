@@ -2,13 +2,18 @@
 
 <h2>Register</h2>
 
+<% if (typeof error !== 'undefined' && error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
 <form method="post" action="/register">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
   <label>
     Username
     <input type="text" name="username" required>
   </label>
   <label>
-    Password
+    Password (min 6 characters)
     <input type="password" name="password" required>
   </label>
   <button type="submit">Register</button>

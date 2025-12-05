@@ -2,14 +2,19 @@
 
 <h2>Edit Post</h2>
 
+<% if (typeof error !== 'undefined' && error) { %>
+  <p class="error"><%= error %></p>
+<% } %>
+
 <form method="post" action="/post/<%= post.id %>/edit">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
   <label>
     Title
-    <input type="text" name="title" value="<%- post.title %>" required>
+    <input type="text" name="title" value="<%= post.title %>" required>
   </label>
   <label>
     Content
-    <textarea name="content" rows="5" required><%- post.content %></textarea>
+    <textarea name="content" rows="5" required><%= post.content %></textarea>
   </label>
   <button type="submit">Update Post</button>
 </form>

@@ -3,11 +3,10 @@
 <h2>Search Results</h2>
 
 <p>You searched for:
-  <!-- Reflected XSS: unescaped query -->
-  <span id="reflected"><%- query %></span>
+  <!-- Escaped to prevent reflected XSS -->
+  <span id="reflected"><%= query %></span>
 </p>
 
-<!-- DOM XSS target -->
 <div id="dom-results"></div>
 
 <% if (posts.length === 0) { %>
@@ -16,11 +15,10 @@
   <ul class="posts">
     <% posts.forEach(function(post){ %>
       <li>
-        <h3><%- post.title %></h3>
+        <h3><%= post.title %></h3>
         <p>by <%= post.username %> on <%= post.created_at %></p>
         <div class="content">
-          <!-- Stored XSS also appears here if content came from DB -->
-          <%- post.content %>
+          <p><%= post.content %></p>
         </div>
       </li>
     <% }); %>
@@ -28,13 +26,12 @@
 <% } %>
 
 <script>
-  // DOM-based XSS vulnerability:
-  // Takes the "dom" parameter from the URL and injects it directly into innerHTML
+  // Secure DOM handling: treat "dom" parameter as text only
   const params = new URLSearchParams(window.location.search);
   const domPayload = params.get('dom');
   if (domPayload) {
-    // INSECURE: inserting untrusted input directly into innerHTML
-    document.getElementById('dom-results').innerHTML = domPayload;
+    const el = document.getElementById('dom-results');
+    el.textContent = domPayload; // no HTML interpretation => no DOM XSS
   }
 </script>
 
