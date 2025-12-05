@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+
+<h2>Search Results</h2>
+
+<p>You searched for: <!-- INSECURE: unescaped query (reflected XSS) -->
+  <%- query %>
+</p>
+
+<% if (posts.length === 0) { %>
+  <p>No matching posts.</p>
+<% } else { %>
+  <ul class="posts">
+    <% posts.forEach(function(post){ %>
+      <li>
+        <h3><%- post.title %></h3>
+        <p>by <%= post.username %> on <%= post.created_at %></p>
+        <div class="content">
+          <%- post.content %>
+        </div>
+      </li>
+    <% }); %>
+  </ul>
+<% } %>
+
+<script>
+// In Step 2 we'll add a DOM-based XSS example here.
+</script>
+
+<%- include('partials/footer') %>

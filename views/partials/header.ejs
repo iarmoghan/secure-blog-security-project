@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Blog App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Mini Blog App (Insecure v1)</h1>
+  <nav>
+    <a href="/">Home</a>
+    <% if (!currentUser) { %>
+      <a href="/register">Register</a>
+      <a href="/login">Login</a>
+    <% } else { %>
+      <a href="/post/new">New Post</a>
+      <a href="/admin/users">Admin Users</a>
+      <a href="/logout">Logout (<%= currentUser.username %>)</a>
+    <% } %>
+    <form action="/search" method="get" style="display:inline;">
+      <input type="text" name="q" placeholder="Search..." value="<%= typeof query !== 'undefined' ? query : '' %>">
+      <button type="submit">Search</button>
+    </form>
+  </nav>
+</header>
+<main>

@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<h2>All Posts</h2>
+
+<% if (posts.length === 0) { %>
+  <p>No posts yet.</p>
+<% } else { %>
+  <ul class="posts">
+    <% posts.forEach(function(post){ %>
+      <li>
+        <h3><%- post.title %></h3>
+        <p>by <%= post.username %> on <%= post.created_at %></p>
+        <div class="content">
+          <!-- INSECURE: unescaped content (stored XSS ready) -->
+          <%- post.content %>
+        </div>
+        <% if (currentUser && currentUser.id === post.user_id) { %>
+          <p><a href="/post/<%= post.id %>/edit">Edit</a></p>
+        <% } %>
+      </li>
+    <% }); %>
+  </ul>
+<% } %>
+
+<%- include('partials/footer') %>

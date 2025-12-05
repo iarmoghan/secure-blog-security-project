@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+<h2>New Post</h2>
+
+<form method="post" action="/post/new">
+  <label>
+    Title
+    <input type="text" name="title" required>
+  </label>
+  <label>
+    Content
+    <textarea name="content" rows="5" required></textarea>
+  </label>
+  <button type="submit">Create Post</button>
+</form>
+
+<%- include('partials/footer') %>

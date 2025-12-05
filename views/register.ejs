@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+
+<h2>Register</h2>
+
+<form method="post" action="/register">
+  <label>
+    Username
+    <input type="text" name="username" required>
+  </label>
+  <label>
+    Password
+    <input type="password" name="password" required>
+  </label>
+  <button type="submit">Register</button>
+</form>
+
+<%- include('partials/footer') %>
