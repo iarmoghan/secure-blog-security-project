@@ -41,9 +41,4 @@ npm run dev
 
 The application will run on: http://localhost:3000
 
-Then:
 
-```bash
-git add README.md
-git commit -m "Add README with branch and run instructions"
-git push
